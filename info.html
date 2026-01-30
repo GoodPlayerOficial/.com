@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Player - Sobre Mí</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sobre Mí</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="videos.html">Videos</a>
+      <a href="juegos.html">Mis Juegos</a>
+      <a href="info.html">Sobre Mí</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Mi Historia</h2>
+      <p>
+        Soy Good Player 🎮 y me apasiona el mundo de los videojuegos.  
+        Decidí abrir mi canal de YouTube para compartir mis experiencias, estrategias y diversión con todos ustedes.  
+      </p>
+      <p>
+        Esta página es un espacio para conocernos mejor y para que disfrutes aún más de mis contenidos.
+      </p>
+      <p>
+        Cuando abri mi canal de Youtube por primera vez nunca tenia idea realizar un canal ya que siempre buscaba videos sobre videos gameplays
+        de todos los streamer que habian y eran muchos juegos entre ellos estaban Minecraft, Five night at freddy 1, 2 y 3, tambien e conocido 
+        muchos juegos pasando años y pues cuando llego la pandemia en 2020 que era un sufrimiento mas pues tenia que esforzame de una manera muy
+        dificil que en esos tiempo era un sufrimiento mas cuando empezo 2021, 2022 y 2023 estaba estudiando cuando se me ocurrio la idea de crear
+        mi propio canal de youtube pero me puse a pensar que nombre le colocaria habia tantos nombres que no me decia entre ellos estaba los nombres como:  
+      </p>
+      <p>
+        - PlayerGaming
+      </p>
+      <p>
+        - Mr.Player
+      </p>
+      <p>
+        - Good Player
+      </p>
+      <p>
+        - Extraordinary Player
+      </p>
+      <p>
+        - Deadpower
+      </p>
+      <p>
+        Tenia tantos nombre que no sabia cual escojer y me decidi por uno que era mas tranquilo y era Good Player cuando realize mi primer video que fue
+        de Bus Simulator Ultimate decidi realizarlo como una prueba para ver que tal salia pero tenia errores cuando subia el video la calidad disminuia
+        de un momento a otro pero no sabia el por que asi que me tome la tarea de realizarlo con una aplicacion llamada adobe premiere pro era una aplicacion
+        que ya tenia estudiando y cuando realize la prueba por segunda vez funciono pero tenia que agregarlo algo mas como una foto de portada y no se sabia como
+        pero tenia una aplicacion que era adobe photoshop una aplicacion para editar y realize la primera foto de portada aunque era un poquito buena pero tenia
+        que mejorar cuando realize toda la prueba no pensaba que la gente buscaria el primer video que hize y a varios le encantaron algo que me puso muy feliz
+        y ahora tenia mi duda como realizar mi logo si no tenia nada solo era una foto con la letra G de google entonces pense y pense y pense y no se me ocurria
+        nada.
+      </p>
+      <p>
+        Al siguiente dia mientras el primer video seguia aumentando yo simplemente aun seguia pensando que hacer busque tutoriales pero ni uno me ayudo hasta que encontre
+        la solucion y era nada mas y nada menos que adobe ilustrator una aplicacion para editar construir cualquier cosa que se pueda imaginar entonces me puse la pilas y
+        comenze a desarrollar el primer logo con la letra G aunque era algo basico y cuando lo presente a publico les gustaron muchisimo y a algunos me sugirieron mejorarlo 
+        un poco mas pero aun estaba conociendo mucho la plataforma de youtube y mientras avanzaba los años seguia creando contenido para entretener al publico claro en ese
+        tiempo aun no existia youtubeshorts que recien lo conoci poco a poco y mejorando poco a poco y mientras pasaba los años seguia creciendo poco a poco y me alegra haber 
+        tenido una comunidad por primera vez que en 2025 llegamos a los 3,729 suscriptores.
+      </p>
+      <p>
+        Muchas gracias por estar aqui y en mi canal de youtube se que no soy el mas grande de todos y aunque dude pero siempre estoy agradecido por haber tenido una comunidad
+        que siempre esta presente apoyando aunque aveces deje de subir video no es por que lo abandone si no que aveces ando un poquito ocupado pero siempre estare ahi mirando
+        todo lo que e creado desde el inicio hasta el final. Siempre estare ahi creando y realizando gameplays aunque youtube me desactivo las funciones avanzadas como siempre 
+        son 3 veces que pasa :v bueno en fin. Muchas Gracias por conocer mi historia con cariño de Good Player
+      </p>
+    </section>
+  </main>
+<!-- 👇 Aquí pegas este bloque justo antes de </body> -->
+  <script>
+    window.onload = function() {
+      const fondo = localStorage.getItem('colorFondo');
+      const letras = localStorage.getItem('colorTexto');
+      if (fondo && letras) {
+        document.body.style.backgroundColor = fondo;
+        document.body.style.color = letras;
+      }
+    };
+  </script>
+  <footer>
+    <p>© 2025 Good Player - Todos los derechos reservados</p>
+  </footer>
+  <script src="script.js"></script>
+
+<!--  Efectos de letras> -->
+
+<script>
+const estilo = localStorage.getItem("estiloLetra");
+
+if (estilo === "orbitron") {
+  document.body.style.fontFamily = "'Orbitron', sans-serif";
+}
+if (estilo === "poppins") {
+  document.body.style.fontFamily = "'Poppins', sans-serif";
+}
+if (estilo === "retro") {
+  document.body.style.fontFamily = "'Press Start 2P', cursive";
+}
+</script>
+
+
+<!--  Tamaño de letra> -->
+<script>
+const tamano = localStorage.getItem("tamanoLetra");
+
+if (tamano === "small") {
+  document.body.style.fontSize = "14px";
+}
+if (tamano === "normal") {
+  document.body.style.fontSize = "16px";
+}
+if (tamano === "large") {
+  document.body.style.fontSize = "18px";
+}
+if (tamano === "xlarge") {
+  document.body.style.fontSize = "20px";
+}
+</script>
+
+<!-- 👇 Aquí pegas el efecto de letras </body> -->
+  <script>
+function setEfecto(tipo) {
+  let efecto;
+
+  switch (tipo) {
+    case "cyan":
+      efecto = "0 0 20px cyan";
+      break;
+    case "red":
+      efecto = "0 0 20px red";
+      break;
+    default:
+      efecto = "none";
+  }
+
+  localStorage.setItem("efectoTexto", efecto);
+  aplicarEfectos();
+}
+
+function aplicarEfectos() {
+  const efecto = localStorage.getItem("efectoTexto");
+  if (!efecto) return;
+
+  document.querySelectorAll("body *").forEach(el => {
+    el.style.textShadow = efecto;
+  });
+}
+
+function aplicarPreferencias() {
+  const fondo = localStorage.getItem("colorFondo");
+  const letras = localStorage.getItem("colorTexto");
+
+  if (fondo) document.body.style.backgroundColor = fondo;
+  if (letras) document.body.style.color = letras;
+
+  aplicarEfectos();
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+
+</script>
+</body>
+</html>

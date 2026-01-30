@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Player - Inicio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Página Web de Good Player</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="videos.html">Videos</a>
+      <a href="juegos.html">Mis Juegos</a>
+      <a href="info.html">Sobre Mí</a>
+      <a href="actualizacion.html">Actualizacion de la pagina</a>
+      
+    </nav>
+    <form id="searchForm" class="search-form" role="search" aria-label="Buscar en Good Player">
+    <input id="searchInput" type="search" name="q" placeholder="Buscar..." aria-label="Buscar" />
+    
+    <!-- Campana de notificaciones -->
+    <button 
+    type="button"
+    id="campana"
+    class="boton-campana"
+    onclick="location.href='notificaciones.html'">
+    🔔
+    </button>
+    <button type="button" onclick="location.href='opciones.html'" class="boton-opciones">
+  ⚙️ Opciones
+</button>
+    <!-- PERFIL DEL USUARIO -->
+    <div class="perfil-usuario" onclick="location.href='perfil.html'">
+    <img id="avatarPerfil" src="Logo.png" alt="Avatar">
+    <img id="rangoIcono" class="rango-mini" src="recluta.png" alt="Rango">
+</div>
+  </form>
+  </header>
+
+  <main>
+    <section>
+      <h2>Inicio</h2>
+      <p>¡Hola! ¡Bienvenido a <strong>Good Player</strong> 🎮</p>
+      <p>
+        Aquí encontrarás mis videos de gameplays, los links de mis juegos favoritos  
+        y también conocerás un poco sobre mi historia en YouTube.
+      </p>
+      <p>
+        Esta página está hecha para todos los que disfrutan de los videojuegos tanto como yo.  
+        ¡Explora, diviértete y forma parte de la comunidad de Good Player! 🚀
+      </p>
+          <!-- 🔥 Sección de los 3 cuadros en una sola fila -->
+<section class="features">
+  <div class="card">
+    <img src="Gameplay.png" alt="Gameplay">
+    <h3>Gameplays</h3>
+    <p>Disfruta de mis mejores partidas y estrategias en juegos populares. 🎮</p>
+    <button onclick="location.href='videos.html'" class="boton-menu-pequeño">
+     ⬅ Ir
+    </button>
+  </div>
+
+  <div class="card">
+    <img src="Juegos.png" alt="Juegos">
+    <h3>Mis Juegos</h3>
+    <p>Conoce mi colección de títulos favoritos y los links para jugarlos. 🕹️</p>
+    <button onclick="location.href='juegos.html'" class="boton-menu-pequeño">
+     ⬅ Ir
+    </button>
+  </div>
+
+  <div class="card">
+    <img src="Comunidad.png" alt="Comunidad">
+    <h3>Comunidad</h3>
+    <p>Únete a la comunidad de Good Player y comparte tu pasión por los videojuegos. 🚀</p>
+    <button onclick="location.href='actualizacion.html'" class="boton-menu-pequeño">
+     ⬅ Ir
+    </button>
+  </div>
+</section>
+      <h2>¿Por que es importante la pagina web?</h2>
+      <p>Una página web es importante <strong>porque </strong> 🎮</p>
+      <p>
+        funciona como centro para compartir noticias, reseñas y trucos, crea una comunidad de 
+        jugadores y ofrece una plataforma para conectar con otros aficionados y para que los 
+        desarrolladores y tiendas promocionen sus productos y generen ventas.
+      </p>
+      <p>
+        También puede ser un espacio interactivo y un punto de encuentro virtual para 
+        los jugadores, que fomenta la socialización y la participación en torno a una pasión común. 
+      </p>
+    </section>
+    </section>
+      <h2>¿Cuáles son las novedades un sitio web de videojuegos?</h2>
+      <p>Las novedades en los sitios web <strong>de videojuegos incluyen </strong> 🎮</p>
+      <p>
+        lanzamientos y actualizaciones de títulos como Fortnite, Standoff 2, Five Night At Freddy's,
+        Five Night At Freddy's 2, Five Night At Freddy's 3, Five Night At Freddy's Sister Location,
+        God of War Chains of Olympus, Geometry Dash, Fall Guys, Brawls Stars, GTA Vice City Definitive Edition,
+        GTA III Definitive Edition, Pubg Mobile, Dream League Soccer 2024 y 2025, Stumble Guys, Bendy And The Ink Machine
+        Boris And The Dark Survival, Planta vs Zombies, Blood Strike, Bus Simulator Ultimate.
+      </p>
+      <p>
+        La tecnología sigue evolucionando con 
+        el auge de los juegos en la nube y las colaboraciones entre estudios y plataformas, como el 
+        anuncio de Immutable con el estudio GAMEDIA para juegos Web3. Los sitios también cubren eventos 
+        como el Steam Next Fest y las opiniones de streamers sobre juegos. 
+      </p>
+    </section>
+  </main>
+  <!-- 👇 Aquí pegas este bloque justo antes de </body> -->
+  <script>
+    window.onload = function() {
+      const fondo = localStorage.getItem('colorFondo');
+      const letras = localStorage.getItem('colorTexto');
+      if (fondo && letras) {
+        document.body.style.backgroundColor = fondo;
+        document.body.style.color = letras;
+      }
+    };
+  </script>
+  <footer>
+    <p>© 2026 Good Player - Todos los derechos reservados a la empresa Entertaiment Good Player</p>
+  </footer>
+
+<!--  Efectos de letras> -->
+
+<script>
+const estilo = localStorage.getItem("estiloLetra");
+
+if (estilo === "orbitron") {
+  document.body.style.fontFamily = "'Orbitron', sans-serif";
+}
+if (estilo === "poppins") {
+  document.body.style.fontFamily = "'Poppins', sans-serif";
+}
+if (estilo === "retro") {
+  document.body.style.fontFamily = "'Press Start 2P', cursive";
+}
+</script>
+
+<!--  Tamaño de letra> -->
+<script>
+const tamano = localStorage.getItem("tamanoLetra");
+
+if (tamano === "small") {
+  document.body.style.fontSize = "14px";
+}
+if (tamano === "normal") {
+  document.body.style.fontSize = "16px";
+}
+if (tamano === "large") {
+  document.body.style.fontSize = "18px";
+}
+if (tamano === "xlarge") {
+  document.body.style.fontSize = "20px";
+}
+</script>
+
+<!-- 👇 Aquí pegas el efecto de letras </body> -->
+  <script>
+function setEfecto(tipo) {
+  let efecto;
+
+  switch (tipo) {
+    case "cyan":
+      efecto = "0 0 20px cyan";
+      break;
+    case "red":
+      efecto = "0 0 20px red";
+      break;
+    default:
+      efecto = "none";
+  }
+
+  localStorage.setItem("efectoTexto", efecto);
+  aplicarEfectos();
+}
+
+function aplicarEfectos() {
+  const efecto = localStorage.getItem("efectoTexto");
+  if (!efecto) return;
+
+  document.querySelectorAll("body *").forEach(el => {
+    el.style.textShadow = efecto;
+  });
+}
+
+function aplicarPreferencias() {
+  const fondo = localStorage.getItem("colorFondo");
+  const letras = localStorage.getItem("colorTexto");
+
+  if (fondo) document.body.style.backgroundColor = fondo;
+  if (letras) document.body.style.color = letras;
+
+  aplicarEfectos();
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+
+</script>
+
+</body>
+</html>

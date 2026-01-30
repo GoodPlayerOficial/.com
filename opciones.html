@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Opciones - Good Player</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <h1>⚙️ Opciones de la Página</h1>
+  </header>
+  <main>
+    <p>Bienvenidos a opciones aqui encontraras muchas opciones para la pagina web entre ellos estan Fondo de Color
+       Efectos de Iluminacion, Tamaño de letras, Efectos de Letras y Reproductor de musica que son lo mas nuevo
+       Recuerden que si ven un bug reportenlo en nuestras paginas oficiales.</p>
+</main>
+  <main class="contenedor-opciones">
+    <button onclick="location.href='fondo.html'" class="boton-menu-grande">
+      <i class="fa-solid fa-palette"></i> Fondo de Color
+    </button>
+
+    <button onclick="location.href='efectos.html'" class="boton-menu-grande">
+      <i class="fa-solid fa-lightbulb"></i> Efectos de Iluminación
+    </button>
+
+    <button onclick="location.href='tamano-letra.html'" class="boton-menu-grande">
+      <i class="fa-solid fa-lightbulb"></i> 🔠 Tamaño de letra
+    </button>
+
+    <button onclick="location.href='efectos-letras.html'" class="boton-menu-grande">
+      <i class="fa-solid fa-lightbulb"></i> ✨ Efectos de letras
+    </button>
+
+    <button class="boton-menu-grande" onclick="location.href='musica.html'">
+     🎵 Música
+    </button>
+
+    <button onclick="location.href='notificaciones.html'" class="boton-menu-grande">
+     🔔 Notificaciones
+    </button>
+
+    <button onclick="location.href='index.html'" class="boton-menu-grande">
+     ⬅ Volver
+    </button>
+  </main>
+  
+  <!-- 👇 Aquí pegas este bloque justo antes de </body> -->
+  <script>
+    window.onload = function() {
+      const fondo = localStorage.getItem('colorFondo');
+      const letras = localStorage.getItem('colorTexto');
+      if (fondo && letras) {
+        document.body.style.backgroundColor = fondo;
+        document.body.style.color = letras;
+      }
+    };
+  </script>
+
+<!--  Efectos de letras> -->
+
+<script>
+const estilo = localStorage.getItem("estiloLetra");
+
+if (estilo === "orbitron") {
+  document.body.style.fontFamily = "'Orbitron', sans-serif";
+}
+if (estilo === "poppins") {
+  document.body.style.fontFamily = "'Poppins', sans-serif";
+}
+if (estilo === "retro") {
+  document.body.style.fontFamily = "'Press Start 2P', cursive";
+}
+</script>
+
+<!--  Tamaño de letra> -->
+<script>
+const tamano = localStorage.getItem("tamanoLetra");
+
+if (tamano === "small") {
+  document.body.style.fontSize = "14px";
+}
+if (tamano === "normal") {
+  document.body.style.fontSize = "16px";
+}
+if (tamano === "large") {
+  document.body.style.fontSize = "18px";
+}
+if (tamano === "xlarge") {
+  document.body.style.fontSize = "20px";
+}
+</script>
+<!-- 👇 Aquí pegas el efecto de letras </body> -->
+  <script>
+function setEfecto(tipo) {
+  let efecto;
+
+  switch (tipo) {
+    case "cyan":
+      efecto = "0 0 20px cyan";
+      break;
+    case "red":
+      efecto = "0 0 20px red";
+      break;
+    default:
+      efecto = "none";
+  }
+
+  localStorage.setItem("efectoTexto", efecto);
+  aplicarEfectos();
+}
+
+function aplicarEfectos() {
+  const efecto = localStorage.getItem("efectoTexto");
+  if (!efecto) return;
+
+  document.querySelectorAll("body *").forEach(el => {
+    el.style.textShadow = efecto;
+  });
+}
+
+function aplicarPreferencias() {
+  const fondo = localStorage.getItem("colorFondo");
+  const letras = localStorage.getItem("colorTexto");
+
+  if (fondo) document.body.style.backgroundColor = fondo;
+  if (letras) document.body.style.color = letras;
+
+  aplicarEfectos();
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+</script>
+
+</body>
+</html>

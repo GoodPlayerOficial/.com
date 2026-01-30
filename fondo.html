@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Fondo de Color - Good Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🎨 Cambiar de Color del Fondo </h1></header>
+  <main>
+    <p>
+        Bienvenidos a Fondo donde aqui podemos cambiar el color que por ahora solo hay unos cuantos pero pronto se agregara
+        mas opciones para convinar entre colores basicos.
+
+        Recuerden que si ven un bug en la pagina Puedes mandar un comentario en nuestras redes sociales que son: 
+        Youtube, TikTok, Instagram, X Twitter para que sea mas facil solucionarlo lo mas pronto posible.
+    </p>
+</main>
+  <main class="contenedor-opciones">
+    <p>Selecciona el color del fondo:</p>
+    <div class="colores">
+      <button onclick="cambiarColor('black','white')">Negro</button>
+      <button onclick="cambiarColor('white','black')">Blanco</button>
+      <button onclick="cambiarColor('blue','white')">Azul</button>
+      <button onclick="cambiarColor('red','white')">Rojo</button>
+      <button onclick="cambiarColor('yellow','black')">Amarillo</button>
+    </div>
+
+    <button class="boton-menu-grande" onclick="location.href='opciones.html'">⬅ Volver</button>
+  </main>
+
+  <script>
+    function cambiarColor(fondo, letras) {
+      // Cambiar color en esta página
+      document.body.style.backgroundColor = fondo;
+      document.body.style.color = letras;
+
+      // Guardar configuración para todas las páginas
+      localStorage.setItem('colorFondo', fondo);
+      localStorage.setItem('colorTexto', letras);
+    }
+
+    // Aplicar colores guardados al cargar la página
+    window.onload = function() {
+      const fondo = localStorage.getItem('colorFondo');
+      const letras = localStorage.getItem('colorTexto');
+      if (fondo && letras) {
+        document.body.style.backgroundColor = fondo;
+        document.body.style.color = letras;
+      }
+    };
+  </script>
+
+<!--  Efectos de letras> -->
+<script>
+const estilo = localStorage.getItem("estiloLetra");
+
+if (estilo === "orbitron") {
+  document.body.style.fontFamily = "'Orbitron', sans-serif";
+}
+if (estilo === "poppins") {
+  document.body.style.fontFamily = "'Poppins', sans-serif";
+}
+if (estilo === "retro") {
+  document.body.style.fontFamily = "'Press Start 2P', cursive";
+}
+</script>
+<!--  Tamaño de letra> -->
+<script>
+function cambiarTamano(tamano) {
+
+  if (tamano === "small") {
+    document.body.style.fontSize = "14px";
+  }
+  if (tamano === "normal") {
+    document.body.style.fontSize = "16px";
+  }
+  if (tamano === "large") {
+    document.body.style.fontSize = "18px";
+  }
+  if (tamano === "xlarge") {
+    document.body.style.fontSize = "20px";
+  }
+  // Guardar para toda la web
+  localStorage.setItem("tamanoLetra", tamano);
+}
+</script>
+<!-- 👇 Aquí pegas el efecto de letras </body> -->
+  <script>
+function setEfecto(tipo) {
+  let efecto;
+
+  switch (tipo) {
+    case "cyan":
+      efecto = "0 0 20px cyan";
+      break;
+    case "red":
+      efecto = "0 0 20px red";
+      break;
+    default:
+      efecto = "none";
+  }
+
+  localStorage.setItem("efectoTexto", efecto);
+  aplicarEfectos();
+}
+
+function aplicarEfectos() {
+  const efecto = localStorage.getItem("efectoTexto");
+  if (!efecto) return;
+
+  document.querySelectorAll("body *").forEach(el => {
+    el.style.textShadow = efecto;
+  });
+}
+
+function aplicarPreferencias() {
+  const fondo = localStorage.getItem("colorFondo");
+  const letras = localStorage.getItem("colorTexto");
+
+  if (fondo) document.body.style.backgroundColor = fondo;
+  if (letras) document.body.style.color = letras;
+
+  aplicarEfectos();
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+
+</script>
+
+</body>
+</html>

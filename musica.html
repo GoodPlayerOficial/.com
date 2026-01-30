@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Música de fondo - Good Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🎵 Música de fondo</h1>
+</header>
+
+<main class="contenedor-opciones">
+  <p>Selecciona una música desde tu PC y se reproducirá automáticamente.</p>
+
+  <!-- Input oculto -->
+  <input type="file" id="archivoMusica" accept="audio/*" hidden>
+
+  <!-- Botones -->
+  <button class="boton-menu-grande" onclick="seleccionarMusica()">
+    📂 Elegir música
+  </button>
+
+  <button class="boton-menu-grande" onclick="toggleMusica()">
+    ▶️ / ⏸ Reproducir / Pausar
+  </button>
+
+  <button class="boton-menu-grande" onclick="location.href='opciones.html'">
+    ⬅ Volver
+  </button>
+
+  <!-- Reproductor -->
+  <audio id="musicaFondo" controls style="margin-top:20px; width:100%;"></audio>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Player - ¿Por qué esta página?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>actualizacion de la pagina web</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="videos.html">Videos</a>
+      <a href="juegos.html">Mis Juegos</a>
+      <a href="info.html">Sobre Mí</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Notas del Parche de Actualizacion 1.7</h2>
+      <p>
+        - Corregion de bugs en opciones de Efectos de iluminacion Y Efectos de Color Corregidos 
+      </p>
+      <p>
+        - Errores Corregidos en la pagina principal ahora tienen imagenes y correcion de bugs
+      </p>
+      <p>
+        - Nueva opcion Tamaño de letra Ahora podras aumentar y disminuir a tu gusto 
+      </p>
+      </p>
+      <p>
+        - Nueva opcion Efectos de letras mejora la pagina web con otros tipos de letras para darle mas decoracion
+      </p>
+      </p>
+      <p>
+        - Nueva opcion Musica ahora podras reproducir tu musica ejecuntandolo en la pagina web disfrutalo
+      </p>
+      </p>
+      <p>
+        - Nueva opcion Notificacion ahora podras activar o desactivar las notificaciones que puede llegar
+      </p>
+      </p>
+      <p>
+        - Nuevo Rediseño mejorados en la pagina principal ahora podras mejorar tu perfil a tu gusto con imagenes y nombre del jugador 
+      </p>
+      </p>
+      <p>
+        - Nuevo Modo de nivel para cada participante que por ahora esta en modo beta y falta completar algunas mejoras y opciones que apareceran en la 
+        pagina principal al costado del logo
+      </p>
+    <section>
+      <h2>Proximamente cosas nuevas en la siguente actualizacion</h2>
+      <p>
+        Ninguna por el momento pero se me ocurria una idea
+      </p>
+    </section>
+    <section>
+      <h2>Comunicado oficial 30/01/2026</h2>
+      <p>
+        - Recuerden que cada actualizacion se mejorara poco a poco y buscar una forma mas rapido de poder solucionar los errores de la pagina
+        cada uno siempre habra errores dependiendo en que mobil y en que pc ya que cada uno tiene diferentes modelos de tecnologia y se 
+        solucionaran poco a poco la fase beta esta casi terminado para ser lanzado para todo el publico muchas gracias por la espera atentamente
+        -Good Player.
+      </p>
+    </section>
+  </main>
+  <!-- 👇 Aquí pegas este bloque justo antes de </body> -->
+  <script>
+    window.onload = function() {
+      const fondo = localStorage.getItem('colorFondo');
+      const letras = localStorage.getItem('colorTexto');
+      if (fondo && letras) {
+        document.body.style.backgroundColor = fondo;
+        document.body.style.color = letras;
+      }
+    };
+  </script>
+
+  <footer>
+    <p>© 2025 Good Player - Todos los derechos reservados</p>
+  </footer>
+  <script src="script.js"></script>
+
+<!-- 👇 Aquí pegas el efecto de letras </body> -->
+  <script>
+function setEfecto(tipo) {
+  let efecto;
+
+  switch (tipo) {
+    case "cyan":
+      efecto = "0 0 20px cyan";
+      break;
+    case "red":
+      efecto = "0 0 20px red";
+      break;
+    default:
+      efecto = "none";
+  }
+
+  localStorage.setItem("efectoTexto", efecto);
+  aplicarEfectos();
+}
+
+function aplicarEfectos() {
+  const efecto = localStorage.getItem("efectoTexto");
+  if (!efecto) return;
+
+  document.querySelectorAll("body *").forEach(el => {
+    el.style.textShadow = efecto;
+  });
+}
+
+function aplicarPreferencias() {
+  const fondo = localStorage.getItem("colorFondo");
+  const letras = localStorage.getItem("colorTexto");
+
+  if (fondo) document.body.style.backgroundColor = fondo;
+  if (letras) document.body.style.color = letras;
+
+  aplicarEfectos();
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+
+</script>
+
+<!--  Efectos de letras> -->
+
+<script>
+const estilo = localStorage.getItem("estiloLetra");
+
+if (estilo === "orbitron") {
+  document.body.style.fontFamily = "'Orbitron', sans-serif";
+}
+if (estilo === "poppins") {
+  document.body.style.fontFamily = "'Poppins', sans-serif";
+}
+if (estilo === "retro") {
+  document.body.style.fontFamily = "'Press Start 2P', cursive";
+}
+</script>
+
+<!--  Tamaño de letra> -->
+<script>
+function cambiarTamano(tamano) {
+
+  if (tamano === "small") {
+    document.body.style.fontSize = "14px";
+  }
+  if (tamano === "normal") {
+    document.body.style.fontSize = "16px";
+  }
+  if (tamano === "large") {
+    document.body.style.fontSize = "18px";
+  }
+  if (tamano === "xlarge") {
+    document.body.style.fontSize = "20px";
+  }
+
+  // Guardar para toda la web
+  localStorage.setItem("tamanoLetra", tamano);
+}
+</script>
+
+</body>
+</html>

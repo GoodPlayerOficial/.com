@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Notificaciones - Good Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🔔 Centro de Notificaciones</h1>
+</header>
+
+<main class="contenedor-opciones">
+
+  <section class="info-notificaciones">
+    <h2>¿Para qué sirven las notificaciones?</h2>
+    <p>
+      Las notificaciones te permiten recibir avisos importantes de Good Player,
+      como nuevas actualizaciones de la página, nuevos videos, juegos añadidos
+      y mensajes importantes para la comunidad.
+    </p>
+    <p>
+      Puedes activarlas o desactivarlas cuando quieras.
+    </p>
+  </section>
+
+  <section class="acciones-notificaciones">
+    <button onclick="activarNotificaciones()" class="boton-menu-grande">
+      🔔 Activar Notificaciones
+    </button>
+
+    <button onclick="desactivarNotificaciones()" class="boton-menu-grande">
+      🔕 Desactivar Notificaciones
+    </button>
+  </section>
+
+  <section class="lista-notificaciones">
+    <h2>📜 Notificaciones Recientes</h2>
+    <ul id="listaNotificaciones">
+      <!-- Se cargan con JavaScript -->
+    </ul>
+  </section>
+
+  <button onclick="location.href='opciones.html'" class="boton-menu-grande">
+    ⬅ Volver
+  </button>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

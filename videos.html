@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos - Good Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>Good Player</h1>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="videos.html" class="active">Videos</a>
+      <a href="juegos.html">Mis Juegos</a>
+      <a href="info.html">Sobre Mí</a>
+    </nav>
+    <form id="searchForm" class="search-form">
+      <input id="searchInput" type="search" placeholder="Buscar..." />
+      <button type="submit">🔍</button>
+    </form>
+  </header>
+
+  <main>
+    <h2>Mis Videos</h2>
+
+    <!-- 🔥 Botones de filtro -->
+    <div class="video-filters" role="tablist" aria-label="Filtrar videos">
+  <button data-filter="todos" class="active" aria-pressed="true">Todos</button>
+  <button data-filter="recientes" aria-pressed="false">Más recientes</button>
+  <button data-filter="populares" aria-pressed="false">Populares</button>
+  <button data-filter="antiguos" aria-pressed="false">Más antiguos</button>
+</div>
+
+    <!-- 🔥 Galería de videos -->
+    <div class="video-card recientes">
+  <iframe width="300" height="170" 
+          src="https://www.youtube.com/embed/VIDEO_ID_4" 
+          title="Gameplay Good Player"
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+          
+  </iframe>
+
+  <p>Mi Gameplay Reciente</p>
+</div>
+
+      <div class="video-card recientes">
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/VIDEO_ID_4" allowfullscreen></iframe>
+        <p>Gameplay Reciente #2</p>
+      </div>
+
+      <div class="video-card populares">
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/VIDEO_ID_4" allowfullscreen></iframe>
+        <p>Video Popular #1</p>
+      </div>
+
+      <div class="video-card antiguos">
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/VIDEO_ID_4" allowfullscreen></iframe>
+        <p>Gameplay Antiguo #1</p>
+      </div>
+    </div>
+  </main>
+<!-- 👇 Aquí pegas este bloque justo antes de </body> -->
+  <script>
+    window.onload = function() {
+      const fondo = localStorage.getItem('colorFondo');
+      const letras = localStorage.getItem('colorTexto');
+      if (fondo && letras) {
+        document.body.style.backgroundColor = fondo;
+        document.body.style.color = letras;
+      }
+    };
+  </script>
+  <footer>
+    <p>© 2025 Good Player - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+<!--  Efectos de letras> -->
+
+<script>
+const estilo = localStorage.getItem("estiloLetra");
+
+if (estilo === "orbitron") {
+  document.body.style.fontFamily = "'Orbitron', sans-serif";
+}
+if (estilo === "poppins") {
+  document.body.style.fontFamily = "'Poppins', sans-serif";
+}
+if (estilo === "retro") {
+  document.body.style.fontFamily = "'Press Start 2P', cursive";
+}
+</script>
+
+<!--  Tamaño de letra> -->
+<script>
+function cambiarTamano(tamano) {
+
+  if (tamano === "small") {
+    document.body.style.fontSize = "14px";
+  }
+  if (tamano === "normal") {
+    document.body.style.fontSize = "16px";
+  }
+  if (tamano === "large") {
+    document.body.style.fontSize = "18px";
+  }
+  if (tamano === "xlarge") {
+    document.body.style.fontSize = "20px";
+  }
+
+  // Guardar para toda la web
+  localStorage.setItem("tamanoLetra", tamano);
+}
+</script>
+
+<!-- 👇 Aquí pegas el efecto de letras </body> -->
+  <script>
+function setEfecto(tipo) {
+  let efecto;
+
+  switch (tipo) {
+    case "cyan":
+      efecto = "0 0 20px cyan";
+      break;
+    case "red":
+      efecto = "0 0 20px red";
+      break;
+    default:
+      efecto = "none";
+  }
+
+  localStorage.setItem("efectoTexto", efecto);
+  aplicarEfectos();
+}
+
+function aplicarEfectos() {
+  const efecto = localStorage.getItem("efectoTexto");
+  if (!efecto) return;
+
+  document.querySelectorAll("body *").forEach(el => {
+    el.style.textShadow = efecto;
+  });
+}
+
+function aplicarPreferencias() {
+  const fondo = localStorage.getItem("colorFondo");
+  const letras = localStorage.getItem("colorTexto");
+
+  if (fondo) document.body.style.backgroundColor = fondo;
+  if (letras) document.body.style.color = letras;
+
+  aplicarEfectos();
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+
+</script>
+</body>
+</html>

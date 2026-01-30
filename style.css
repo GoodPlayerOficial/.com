@@ -1,0 +1,509 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #111;
+  color: #eee;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+header {
+  background: #000;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  color: cyan;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  color: cyan;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+main {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+section {
+  margin-bottom: 50px;
+}
+
+h2 {
+  color: cyan;
+  border-bottom: 2px solid cyan;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+footer {
+  background: #000;
+  text-align: center;
+  padding: 15px;
+  margin-top: 50px;
+  color: #777;
+}
+/* 🔥 Sección de los 3 cuadros */
+.features {
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  align-items: stretch; /* que todos tengan la misma altura */
+  gap: 20px; /* espacio entre cuadros */
+  margin: 40px 0;
+  flex-wrap: wrap; /* si la pantalla es chica, que se acomoden en columna */
+}
+
+.card {
+  background: #222;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  width: 280px; /* tamaño fijo de cada cuadro */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.card h3 {
+  margin: 15px 0 10px;
+  color: cyan;
+}
+
+.card p {
+  padding: 0 15px 20px;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+}
+/* === Buscador en header (derecha) === */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #58a6ff;
+}
+
+/* menú */
+.main-nav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* formulario de búsqueda */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-form input[type="search"]{
+  background: #0f1720;
+  color: #fff;
+  border: 1px solid #24313a;
+  padding: 8px 12px;
+  border-radius: 999px;
+  width: 220px;
+  transition: width .25s ease, box-shadow .25s ease;
+}
+
+.search-form input[type="search"]:focus{
+  outline: none;
+  width: 320px;
+  box-shadow: 0 6px 16px rgba(88,166,255,0.12);
+}
+
+.search-form button{
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #58a6ff;
+}
+
+/* resaltado de resultados */
+mark.search-hit {
+  background: rgba(88,166,255,0.25);
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+/* responsive: en pantallas pequeñas se apilan */
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .main-nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .search-form {
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .search-form input[type="search"] {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+/* Botones de filtro */
+.video-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.video-filters button {
+  background: transparent;
+  color: cyan;
+  border: 1px solid rgba(88,166,255,0.6);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.video-filters button:hover {
+  transform: translateY(-3px);
+}
+
+.video-filters button.active {
+  background: cyan;
+  color: #111;
+  border-color: cyan;
+}
+
+/* Asegurar que las tarjetas estén visibles/ocultas correctamente */
+.video-card { display: block; } /* por defecto se muestran */
+
+.boton-opciones {
+  background-color: #00ffff;     /* color cyan brillante */
+  color: #000;                   /* texto negro */
+  border: none;
+  border-radius: 10px;           /* esquinas redondeadas */
+  padding: 10px 18px;            /* tamaño del botón */
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+
+.boton-opciones:hover {
+  background-color: #0ff;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+  transform: scale(1.05);
+}
+/* ======= PÁGINA DE OPCIONES ======= */
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.contenedor-opciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  gap: 25px;
+}
+
+.boton-menu-grande {
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  width: 400px;
+  height: 90px;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+.boton-menu-grande i {
+  font-size: 28px;
+}
+
+.boton-menu-grande:hover {
+  background-color: #00e5ff;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0,255,255,0.6);
+}
+.contenedor-opciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  gap: 25px;
+}
+
+.boton-menu-grande {
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  width: 400px;
+  height: 90px;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+.boton-menu-grande:hover {
+  background-color: #00e5ff;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0,255,255,0.6);
+}
+
+.colores button {
+  margin: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background: #00bcd4;
+  color: white;
+  transition: 0.3s;
+}
+
+.colores button:hover {
+  background: #00e5ff;
+}
+.boton-menu-grande {
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  width: 400px;
+  height: 90px;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+.boton-menu-grande:hover {
+  background-color: #00e5ff;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0,255,255,0.6);
+}
+
+/* ===== BOTONES DE EFECTOS DE LETRAS ===== */
+.opciones-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  margin: 40px 0;
+}
+
+.opciones-container button {
+  width: 300px;
+  padding: 15px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: cyan;
+  color: black;
+  font-weight: bold;
+}
+
+.opciones-container button:hover {
+  background: white;
+}
+
+
+/* ===== BOTONES notificacion ===== */
+.lista-notificaciones ul {
+  list-style: none;
+  padding: 0;
+}
+
+.lista-notificaciones li {
+  background: #222;
+  color: #fff;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botón campana */
+.boton-campana {
+  font-size: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.boton-campana:hover {
+  transform: scale(1.2);
+}
+
+/* Campana apagada */
+.boton-campana.apagada {
+  opacity: 0.5;
+}
+
+/* Perfil de usuario */
+.perfil-usuario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.perfil-usuario img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00ffff;
+}
+
+.perfil-usuario span {
+  font-weight: bold;
+}
+
+/* Rango del jugador */
+.perfil-jugador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.perfil-jugador img {
+  width: 45px;
+  transition: transform 0.3s;
+}
+
+.perfil-jugador:hover img {
+  transform: scale(1.2);
+}
+
+/* BUSCADOR DE JUEGOS */
+
+.buscador-juegos {
+  position: relative;
+  max-width: 300px;
+  margin-bottom: 15px;
+}
+
+#buscarJuego {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+#sugerencias {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #111;
+  border-radius: 6px;
+  margin-top: 5px;
+  list-style: none;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  z-index: 10;
+}
+
+#sugerencias li {
+  padding: 8px 10px;
+  cursor: pointer;
+  color: #ddd;
+}
+
+#sugerencias li:hover {
+  background: #00ffcc;
+  color: #000;
+}
+
+.juego.resaltado {
+  box-shadow: 0 0 15px #00ffcc;
+  transform: scale(1.02);
+  transition: 0.3s;
+}
+.juego.resaltado {
+  box-shadow: 0 0 20px #00ffcc;
+  border-radius: 10px;
+  padding: 10px;
+  transition: 0.3s;
+}

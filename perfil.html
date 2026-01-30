@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil del Jugador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>👤 Perfil del Jugador</h1>
+</header>
+
+<main class="contenedor-opciones">
+
+  <label>Nombre del jugador</label>
+  <input type="text" id="nombreInput" placeholder="Escribe tu nombre">
+  <label>Avatar</label>
+  <input type="file" id="avatarInput" accept="image/*">
+
+  <label>Color favorito</label>
+  <input type="color" id="colorInput">
+
+  <button onclick="guardarPerfil()" class="boton-menu-grande">
+    💾 Guardar Perfil
+  </button>
+
+  <button onclick="location.href='index.html'" class="boton-menu-grande">
+    ⬅ Volver
+  </button>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

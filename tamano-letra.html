@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tamaño de Letra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 class="titulo-opciones">🔠 Tamaño de letra</h1>
+
+<main>
+    <h2>Comunicado 04/11/2025</h2>
+    <p>
+        Bienvenidos al boton de Tamaño de letras aqui podras poner el tamaño pequeño, tamaño normal,
+        Tamaño Grande y el Tamaño Muy grande Recuerda estas opciones estan en forma de botones si 
+        ubiera un error o bug informame en nuestros canales oficiales que son: Youtube, TikTok, Instagram,
+        y X Twitter, y lo solucionaremos lo mas rapido posible recuerda que cada actualizacion se puede 
+        demorar un poquito pero igual manera el proyecto seguira.
+    </p>
+</main>
+<div class="opciones-container">
+
+  <button onclick="cambiarTamano('small')">Pequeña</button>
+  <button onclick="cambiarTamano('normal')">Normal</button>
+  <button onclick="cambiarTamano('large')">Grande</button>
+  <button onclick="cambiarTamano('xlarge')">Muy grande</button>
+  <button onclick="location.href='opciones.html'" class="boton-menu-grande">
+  ⬅ Volver
+</button>
+
+</div>
+
+<script>
+function cambiarTamano(tamano) {
+  localStorage.setItem("tamanoLetra", tamano);
+}
+</script>
+
+<!--  Tamaño de letra> -->
+<script>
+function cambiarTamano(tamano) {
+
+  if (tamano === "small") {
+    document.body.style.fontSize = "14px";
+  }
+  if (tamano === "normal") {
+    document.body.style.fontSize = "16px";
+  }
+  if (tamano === "large") {
+    document.body.style.fontSize = "18px";
+  }
+  if (tamano === "xlarge") {
+    document.body.style.fontSize = "20px";
+  }
+
+  // Guardar para toda la web
+  localStorage.setItem("tamanoLetra", tamano);
+}
+</script>
+
+<!--  Efectos de letras> -->
+
+<script>
+const estilo = localStorage.getItem("estiloLetra");
+
+if (estilo === "orbitron") {
+  document.body.style.fontFamily = "'Orbitron', sans-serif";
+}
+if (estilo === "poppins") {
+  document.body.style.fontFamily = "'Poppins', sans-serif";
+}
+if (estilo === "retro") {
+  document.body.style.fontFamily = "'Press Start 2P', cursive";
+}
+</script>
+
+<!-- 👇 Aquí pegas el efecto de letras </body> -->
+  <script>
+function setEfecto(tipo) {
+  let efecto;
+
+  switch (tipo) {
+    case "cyan":
+      efecto = "0 0 20px cyan";
+      break;
+    case "red":
+      efecto = "0 0 20px red";
+      break;
+    default:
+      efecto = "none";
+  }
+
+  localStorage.setItem("efectoTexto", efecto);
+  aplicarEfectos();
+}
+
+function aplicarEfectos() {
+  const efecto = localStorage.getItem("efectoTexto");
+  if (!efecto) return;
+
+  document.querySelectorAll("body *").forEach(el => {
+    el.style.textShadow = efecto;
+  });
+}
+
+function aplicarPreferencias() {
+  const fondo = localStorage.getItem("colorFondo");
+  const letras = localStorage.getItem("colorTexto");
+
+  if (fondo) document.body.style.backgroundColor = fondo;
+  if (letras) document.body.style.color = letras;
+
+  aplicarEfectos();
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+
+</script>
+</body>
+</html>

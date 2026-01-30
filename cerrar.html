@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cerrar Página - Good Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🚪 ¿Deseas cerrar la página?</h1></header>
+
+  <main class="contenedor-opciones">
+    <button class="boton-menu-grande" onclick="cerrarPagina()">Sí, cerrar</button>
+    <button class="boton-menu-grande" onclick="location.href='opciones.html'">No, volver</button>
+  </main>
+<!-- 👇 Aquí pegas este bloque justo antes de </body> -->
+  <script>
+    window.onload = function() {
+      const fondo = localStorage.getItem('colorFondo');
+      const letras = localStorage.getItem('colorTexto');
+      if (fondo && letras) {
+        document.body.style.backgroundColor = fondo;
+        document.body.style.color = letras;
+      }
+    };
+  </script>
+  <script>
+    function cerrarPagina() {
+      if (confirm('¿Estás seguro de que quieres cerrar la página?')) {
+        window.close();
+      }
+    }
+  </script>
+
+<!-- 👇 Aquí pegas el efecto de letras </body> -->
+  <script>
+function setEfecto(tipo) {
+  let efecto;
+
+  switch (tipo) {
+    case "cyan":
+      efecto = "0 0 20px cyan";
+      break;
+    case "red":
+      efecto = "0 0 20px red";
+      break;
+    default:
+      efecto = "none";
+  }
+
+  localStorage.setItem("efectoTexto", efecto);
+  aplicarEfectos();
+}
+
+function aplicarEfectos() {
+  const efecto = localStorage.getItem("efectoTexto");
+  if (!efecto) return;
+
+  document.querySelectorAll("body *").forEach(el => {
+    el.style.textShadow = efecto;
+  });
+}
+
+function aplicarPreferencias() {
+  const fondo = localStorage.getItem("colorFondo");
+  const letras = localStorage.getItem("colorTexto");
+
+  if (fondo) document.body.style.backgroundColor = fondo;
+  if (letras) document.body.style.color = letras;
+
+  aplicarEfectos();
+}
+
+document.addEventListener("DOMContentLoaded", aplicarPreferencias);
+
+</script>
+
+<!--  Efectos de letras> -->
+
+<script>
+const estilo = localStorage.getItem("estiloLetra");
+
+if (estilo === "orbitron") {
+  document.body.style.fontFamily = "'Orbitron', sans-serif";
+}
+if (estilo === "poppins") {
+  document.body.style.fontFamily = "'Poppins', sans-serif";
+}
+if (estilo === "retro") {
+  document.body.style.fontFamily = "'Press Start 2P', cursive";
+}
+</script>
+
+<!--  Tamaño de letra> -->
+<script>
+function cambiarTamano(tamano) {
+
+  if (tamano === "small") {
+    document.body.style.fontSize = "14px";
+  }
+  if (tamano === "normal") {
+    document.body.style.fontSize = "16px";
+  }
+  if (tamano === "large") {
+    document.body.style.fontSize = "18px";
+  }
+  if (tamano === "xlarge") {
+    document.body.style.fontSize = "20px";
+  }
+
+  // Guardar para toda la web
+  localStorage.setItem("tamanoLetra", tamano);
+}
+</script>
+
+</body>
+</html>
